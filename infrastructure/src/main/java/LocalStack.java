@@ -31,7 +31,7 @@ public class LocalStack extends Stack {
 
         CfnHealthCheck authDbHealthCheck = createDbHealthCheck(authServiceDb, "AuthServiceDBHealthCheck");
 
-        CfnHealthCheck patientDbHealthCheck = createDbHealthCheck(authServiceDb, "PatientServiceDBHealthCheck");
+        CfnHealthCheck patientDbHealthCheck = createDbHealthCheck(patientServiceDb, "PatientServiceDBHealthCheck");
 
         CfnCluster mskCluster = createMskCluster();
 
@@ -86,6 +86,13 @@ public class LocalStack extends Stack {
         createApiGatewayService();
     }
 
+    private Vpc createVpc() {
+        return Vpc.Builder
+                .create(this, "PatientManagementVPC")
+                .vpcName("PatientManagementVPC")
+                .maxAzs(2)
+                .build();
+    }
 
     private DatabaseInstance createDatabase(String id, String dbName) {
         return DatabaseInstance.Builder
@@ -104,6 +111,7 @@ public class LocalStack extends Stack {
                 .credentials(
                         Credentials.fromGeneratedSecret("admin_user")
                 )
+                .databaseName(dbName)
                 .removalPolicy(RemovalPolicy.DESTROY)
                 .build();
     }
@@ -139,14 +147,6 @@ public class LocalStack extends Stack {
                                 .brokerAzDistribution("DEFAULT")
                                 .build()
                 ).build();
-    }
-
-    private Vpc createVpc() {
-        return Vpc.Builder
-                .create(this, "PatientManagementVPC")
-                .vpcName("PatientManagementVPC")
-                .maxAzs(2)
-                .build();
     }
 
     private Cluster createEcsCluster() {

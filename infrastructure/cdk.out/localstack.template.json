@@ -658,7 +658,7 @@
      ],
      "InstanceType": "kafka.m5.xlarge"
     },
-    "ClusterName": "kafka-cluster",
+    "ClusterName": "kafa-cluster",
     "KafkaVersion": "2.8.0",
     "NumberOfBrokerNodes": 1
    }
@@ -704,7 +704,7 @@
        },
        {
         "Name": "JWT_SECRET",
-        "Value": "Y2FzdGxlbW9yZXNvdXJjZW1hbm5lcmFpZGFjY29yZGluZ3N0YXRpb25oYWlyZHJpdmU="
+        "Value": "Y2hhVEc3aHJnb0hYTzMyZ2ZqVkpiZ1RkZG93YWxrUkM="
        },
        {
         "Name": "SPRING_DATASOURCE_URL",
@@ -907,7 +907,11 @@
     }
    },
    "DependsOn": [
-    "AuthServiceSecurityGroup67F2FA7D",
+    "AuthServiceDBC6B688BA",
+    "AuthServiceDBSecretAttachmentF30406A9",
+    "localstackAuthServiceDBSecretE93C53FD3fdaad7efa858a3daf9490cf0a702aeb",
+    "AuthServiceDBSecurityGroupBE6D28EB",
+    "AuthServiceDBSubnetGroupCFE5A552",
     "AuthServiceDBHealthCheck",
     "AuthServiceTaskTaskRoleE466B974"
    ]
@@ -928,7 +932,11 @@
     }
    },
    "DependsOn": [
-    "AuthService3C2B741A",
+    "AuthServiceDBC6B688BA",
+    "AuthServiceDBSecretAttachmentF30406A9",
+    "localstackAuthServiceDBSecretE93C53FD3fdaad7efa858a3daf9490cf0a702aeb",
+    "AuthServiceDBSecurityGroupBE6D28EB",
+    "AuthServiceDBSubnetGroupCFE5A552",
     "AuthServiceDBHealthCheck",
     "AuthServiceTaskTaskRoleE466B974"
    ]
@@ -1628,12 +1636,12 @@
      {
       "Environment": [
        {
-        "Name": "AUTH_SERVICE_URL",
-        "Value": "http://host.docker.internal:4005"
-       },
-       {
         "Name": "SPRING_PROFILES_ACTIVE",
         "Value": "prod"
+       },
+       {
+        "Name": "AUTH_SERVICE_URL",
+        "Value": "http://host.docker.internal:4005"
        }
       ],
       "Essential": true,
